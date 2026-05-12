@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  admin
+  viewer
+  finance
+}
+
+enum Currency {
+  USD
+  EUR
+  GBP
+  JPY
+  AUD
+  CAD
+}
+
+enum Frequency {
+  daily
+  weekly
+  monthly
+  yearly
+}
+
+enum Category {
+  entertainment
+  education
+  productivity
+  health
+  other
+}
+
+enum Status {
+  active
+  inactive
+  canceled
+}
+
+model User {
+  id             String         @id @default(uuid())
+  name           String
+  email          String         @unique
+  password       String
+  organisationId String?
+  organisation   Organisation?  @relation(fields: [organisationId], references: [id])
+  role           Role           @default(viewer)
+  subscriptions  Subscription[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model Organisation {
+  id            String         @id @default(uuid())
+  name          String
+  billingEmail  String
+  users         User[]
+  subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Subscription {
+  id             String        @id @default(uuid())
+  name           String
+  price          Float
+  currency       Currency      @default(USD)
+  frequency      Frequency
+  category       Category
+  paymentMethod  String
+  status         Status        @default(active)
+  startDate      DateTime
+  renewalDate    DateTime
+  userId         String?
+  user           User?         @relation(fields: [userId], references: [id])
+  organisationId String?
+  organisation   Organisation? @relation(fields: [organisationId], references: [id])
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
