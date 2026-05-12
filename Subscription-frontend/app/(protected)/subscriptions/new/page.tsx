@@ -89,7 +89,7 @@ export default function NewSubscriptionPage() {
   return (
     <div className="max-w-3xl mx-auto pb-10">
       <div className="mb-8">
-        <Button variant="ghost" asChild className="mb-4 -ml-2 text-muted hover:text-foreground">
+        <Button variant="ghost" asChild className="mb-4 -ml-2 text-muted hover:text-slate-950">
           <Link href="/subscriptions" className="flex items-center gap-1">
             <ChevronLeft size={16} />
             Back to Subscriptions
@@ -100,9 +100,9 @@ export default function NewSubscriptionPage() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-        <div className="glass-card p-6 md:p-10 border-none shadow-2xl space-y-8 relative overflow-hidden">
+        <div className="rounded-[2rem] border border-border bg-white p-6 shadow-xl shadow-slate-200/70 md:p-10 space-y-8 relative overflow-hidden">
           {/* Subtle decoration */}
-          <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
+          <div className="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl -z-10" />
 
           {/* Section: Basic Info */}
           <div className="space-y-6">
@@ -135,7 +135,7 @@ export default function NewSubscriptionPage() {
                   <SelectTrigger className="h-12">
                     <SelectValue placeholder="Select category" />
                   </SelectTrigger>
-                  <SelectContent className="glass-card border-white/10">
+                  <SelectContent className="rounded-2xl border border-border bg-white shadow-sm">
                     <SelectItem value="entertainment">Entertainment</SelectItem>
                     <SelectItem value="education">Education</SelectItem>
                     <SelectItem value="productivity">Productivity</SelectItem>
@@ -147,7 +147,7 @@ export default function NewSubscriptionPage() {
             </div>
           </div>
 
-          <div className="h-px bg-white/5 w-full" />
+          <div className="h-px bg-slate-50 w-full" />
 
           {/* Section: Pricing */}
           <div className="space-y-6">
@@ -179,7 +179,7 @@ export default function NewSubscriptionPage() {
                   <SelectTrigger className="h-12 font-bold">
                     <SelectValue placeholder="USD" />
                   </SelectTrigger>
-                  <SelectContent className="glass-card border-white/10">
+                  <SelectContent className="rounded-2xl border border-border bg-white shadow-sm">
                     <SelectItem value="USD">USD ($)</SelectItem>
                     <SelectItem value="EUR">EUR (€)</SelectItem>
                     <SelectItem value="GBP">GBP (£)</SelectItem>
@@ -199,7 +199,7 @@ export default function NewSubscriptionPage() {
                   <SelectTrigger className="h-12">
                     <SelectValue placeholder="Select cycle" />
                   </SelectTrigger>
-                  <SelectContent className="glass-card border-white/10">
+                  <SelectContent className="rounded-2xl border border-border bg-white shadow-sm">
                     <SelectItem value="daily">Daily</SelectItem>
                     <SelectItem value="weekly">Weekly</SelectItem>
                     <SelectItem value="monthly">Monthly</SelectItem>
@@ -210,7 +210,7 @@ export default function NewSubscriptionPage() {
             </div>
           </div>
 
-          <div className="h-px bg-white/5 w-full" />
+          <div className="h-px bg-slate-50 w-full" />
 
           {/* Section: Payment & Date */}
           <div className="space-y-6">
@@ -247,13 +247,13 @@ export default function NewSubscriptionPage() {
           {/* Optional: Organisation */}
           {user?.organisationId && (
             <>
-              <div className="h-px bg-white/5 w-full" />
+              <div className="h-px bg-slate-50 w-full" />
               <div className="space-y-6">
                 <div className="flex items-center gap-2 text-primary">
                   <Layers size={18} />
                   <h2 className="font-bold uppercase tracking-widest text-xs">Owner Context</h2>
                 </div>
-                <div className="p-4 rounded-xl bg-primary/5 border border-primary/10 flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-primary/10 border border-primary/10 flex items-center justify-between">
                   <div>
                     <p className="text-sm font-bold">Organisation Subscription</p>
                     <p className="text-xs text-muted">This will be visible to all members of your org.</p>
@@ -265,7 +265,7 @@ export default function NewSubscriptionPage() {
                     <SelectTrigger className="w-[180px] h-10 bg-background border-none">
                       <SelectValue placeholder="Personal" />
                     </SelectTrigger>
-                    <SelectContent className="glass-card border-white/10">
+                    <SelectContent className="rounded-2xl border border-border bg-white shadow-sm">
                       <SelectItem value="personal">Personal</SelectItem>
                       <SelectItem value={user.organisationId}>My Organisation</SelectItem>
                     </SelectContent>
@@ -279,7 +279,7 @@ export default function NewSubscriptionPage() {
         <div className="flex items-center gap-4">
           <Button 
             type="submit" 
-            className="flex-1 gradient-bg glow h-14 rounded-2xl font-black text-lg shadow-xl shadow-primary/20"
+            className="flex-1 bg-primary text-white shadow-lg shadow-primary/20 h-14 rounded-full font-black text-lg shadow-xl shadow-primary/20"
             disabled={isPending}
           >
             {isPending ? "Configuring reminders..." : "Activate Subscription"}
@@ -287,7 +287,7 @@ export default function NewSubscriptionPage() {
           <Button 
             type="button" 
             variant="ghost" 
-            className="h-14 px-8 rounded-2xl font-bold border border-white/5"
+            className="h-14 px-8 rounded-2xl font-bold border border-border"
             onClick={() => router.push('/subscriptions')}
             disabled={isPending}
           >

@@ -64,14 +64,14 @@ export default function NewOrganisationPage() {
   return (
     <div className="max-w-xl mx-auto py-10">
       <div className="mb-8 flex flex-col items-center text-center">
-        <Button variant="ghost" asChild className="mb-4 -ml-2 text-muted hover:text-foreground self-start">
+        <Button variant="ghost" asChild className="mb-4 -ml-2 text-muted hover:text-slate-950 self-start">
           <Link href="/organisation" className="flex items-center gap-1">
             <ChevronLeft size={16} />
             Back
           </Link>
         </Button>
         
-        <div className="w-20 h-20 rounded-3xl gradient-bg glow flex items-center justify-center text-white mb-6">
+        <div className="w-20 h-20 rounded-3xl bg-primary text-white shadow-lg shadow-primary/20 flex items-center justify-center text-white mb-6">
           <Briefcase size={40} />
         </div>
         
@@ -80,8 +80,8 @@ export default function NewOrganisationPage() {
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        <div className="glass-card p-10 border-none shadow-2xl space-y-6 relative overflow-hidden">
-           <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl -z-10" />
+        <div className="rounded-[2rem] border border-border bg-white p-10 shadow-sm shadow-2xl space-y-6 relative overflow-hidden">
+           <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl -z-10" />
 
            <div className="space-y-2">
             <Label htmlFor="name" className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export default function NewOrganisationPage() {
           <div className="pt-4">
             <Button 
               type="submit" 
-              className="w-full gradient-bg glow h-14 rounded-2xl font-black text-lg gap-2"
+              className="w-full bg-primary text-white shadow-lg shadow-primary/20 h-14 rounded-full font-black text-lg gap-2"
               disabled={isPending}
             >
               <Sparkles size={20} />

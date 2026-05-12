@@ -88,7 +88,7 @@ export default function DashboardPage() {
           <h1 className="text-3xl font-black tracking-tight mb-2">Dashboard</h1>
           <p className="text-muted font-medium">Here's what's happening with your subscriptions today.</p>
         </div>
-        <Button asChild className="gradient-bg glow rounded-xl h-12 px-6">
+        <Button asChild className="bg-primary text-white shadow-lg shadow-primary/20 rounded-full h-12 px-6">
           <Link href="/subscriptions/new" className="flex items-center gap-2">
             <PlusCircle size={18} />
             <span>Add Subscription</span>
@@ -130,27 +130,27 @@ export default function DashboardPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold">Recent Subscriptions</h2>
-          <Button variant="ghost" asChild className="text-primary font-bold hover:bg-primary/5">
+          <Button variant="ghost" asChild className="text-primary font-bold hover:bg-primary/10">
             <Link href="/subscriptions" className="flex items-center gap-1">
               View All <ChevronRight size={16} />
             </Link>
           </Button>
         </div>
 
-        <div className="glass-card border-none overflow-hidden">
+        <div className="overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-sm">
           <Table>
-            <TableHeader className="bg-white/5">
-              <TableRow className="border-white/5 hover:bg-transparent">
-                <TableHead className="text-muted-foreground font-bold">Name</TableHead>
-                <TableHead className="text-muted-foreground font-bold">Price</TableHead>
-                <TableHead className="text-muted-foreground font-bold">Category</TableHead>
-                <TableHead className="text-muted-foreground font-bold">Status</TableHead>
-                <TableHead className="text-right text-muted-foreground font-bold">Action</TableHead>
+            <TableHeader className="bg-slate-50">
+              <TableRow className="border-border hover:bg-transparent">
+                <TableHead className="text-muted font-bold">Name</TableHead>
+                <TableHead className="text-muted font-bold">Price</TableHead>
+                <TableHead className="text-muted font-bold">Category</TableHead>
+                <TableHead className="text-muted font-bold">Status</TableHead>
+                <TableHead className="text-right text-muted font-bold">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {recentSubscriptions.map((sub) => (
-                <TableRow key={sub.id} className="border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                <TableRow key={sub.id} className="border-border hover:bg-slate-50 transition-colors cursor-pointer group">
                   <TableCell className="font-bold py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-black text-xs">

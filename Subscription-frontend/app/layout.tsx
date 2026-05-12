@@ -24,14 +24,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               position="top-right"
               toastOptions={{
                 style: {
-                  background: '#1e1e2e',
-                  color: '#f1f5f9',
-                  border: '1px solid rgba(255,255,255,0.1)',
+                  background: '#ffffff',
+                  color: '#111827',
+                  border: '1px solid rgba(15,23,42,0.1)',
                   borderRadius: '12px',
                   fontSize: '14px',
                 },
-                success: { iconTheme: { primary: '#a855f7', secondary: '#1e1e2e' } },
-                error: { iconTheme: { primary: '#f43f5e', secondary: '#1e1e2e' } },
+                success: { iconTheme: { primary: '#2563eb', secondary: '#ffffff' } },
+                error: { iconTheme: { primary: '#dc2626', secondary: '#ffffff' } },
               }}
             />
           </TooltipProvider>

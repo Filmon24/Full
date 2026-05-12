@@ -3,7 +3,7 @@
 import React from 'react';
 import { useAuthStore } from '@/store/authStore';
 import { getInitials } from '@/lib/utils';
-import { LogOut, User as UserIcon, Bell } from 'lucide-react';
+import { LogOut, User as UserIcon, Bell, Search } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import {
   DropdownMenu,
@@ -22,43 +22,42 @@ export default function TopBar() {
   if (!user) return null;
 
   return (
-    <header className="h-16 md:h-20 flex items-center justify-between px-4 md:px-8 border-b border-white/5 sticky top-0 bg-background/80 backdrop-blur-xl z-30">
-      <div className="flex flex-col">
-        <h2 className="text-sm font-medium text-muted">Welcome back,</h2>
-        <p className="text-lg font-bold gradient-text">{user.name}</p>
+    <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-border bg-background/85 px-5 backdrop-blur-xl md:px-8">
+      <div className="ml-12 md:ml-0">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted">Workspace</p>
+        <h2 className="mt-1 text-xl font-black tracking-tight text-slate-950">Welcome back, {user.name.split(' ')[0]}</h2>
       </div>
 
-      <div className="flex items-center gap-2 md:gap-4">
-        {/* Notifications Stub */}
-        <Button variant="ghost" size="icon" className="text-muted hover:text-foreground hover:bg-white/5 rounded-full relative hidden sm:flex">
-          <Bell size={20} />
-          <span className="absolute top-2 right-2 w-2 h-2 bg-accent rounded-full animate-pulse" />
+      <div className="flex items-center gap-2 md:gap-3">
+        <div className="hidden h-11 items-center gap-2 rounded-full border border-border bg-white px-4 text-sm font-medium text-muted lg:flex">
+          <Search size={16} /> Quick search
+        </div>
+        <Button variant="ghost" size="icon" className="relative hidden rounded-full bg-white text-muted shadow-sm hover:text-slate-950 sm:flex">
+          <Bell size={19} />
+          <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-accent" />
         </Button>
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="relative h-10 w-10 md:h-12 md:w-12 rounded-full p-0 flex items-center justify-center gradient-bg glow hover:scale-105 transition-transform border-none">
-              <span className="text-white font-bold text-sm md:text-base">{getInitials(user.name)}</span>
+            <Button variant="ghost" className="relative h-11 w-11 rounded-full bg-slate-950 p-0 text-white shadow-sm transition hover:bg-slate-800">
+              <span className="text-sm font-black">{getInitials(user.name)}</span>
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 glass-card border-white/10 mt-2" align="end">
+          <DropdownMenuContent className="mt-2 w-60 rounded-2xl border-border bg-white shadow-xl" align="end">
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-1">
-                <p className="text-sm font-semibold leading-none">{user.name}</p>
-                <p className="text-xs leading-none text-muted truncate">{user.email}</p>
+                <p className="text-sm font-bold leading-none text-slate-950">{user.name}</p>
+                <p className="truncate text-xs leading-none text-muted">{user.email}</p>
               </div>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator className="bg-white/5" />
-            <DropdownMenuItem className="cursor-pointer hover:bg-white/5 gap-2" asChild>
+            <DropdownMenuSeparator className="bg-border" />
+            <DropdownMenuItem className="cursor-pointer gap-2" asChild>
               <a href="/profile">
                 <UserIcon size={16} />
                 <span>Profile</span>
               </a>
             </DropdownMenuItem>
-            <DropdownMenuItem 
-              className="cursor-pointer text-red-400 focus:text-red-400 focus:bg-red-400/10 gap-2"
-              onClick={() => signout()}
-            >
+            <DropdownMenuItem className="cursor-pointer gap-2 text-red-600 focus:bg-red-50 focus:text-red-700" onClick={() => signout()}>
               <LogOut size={16} />
               <span>Sign out</span>
             </DropdownMenuItem>
