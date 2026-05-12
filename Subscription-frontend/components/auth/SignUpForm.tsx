@@ -33,7 +33,7 @@ export default function SignUpForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 glass-card p-8 border-none shadow-2xl">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 rounded-[2rem] border border-border bg-white p-8 shadow-xl shadow-slate-200/70">
       <div className="space-y-2">
         <Label htmlFor="name">Full Name</Label>
         <Input
@@ -70,9 +70,9 @@ export default function SignUpForm() {
         {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password.message}</p>}
       </div>
 
-      <Button 
-        type="submit" 
-        className="w-full gradient-bg glow text-white h-12 rounded-xl font-bold transition-all hover:scale-[1.02]" 
+      <Button
+        type="submit"
+        className="h-12 w-full rounded-full bg-primary font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary-hover"
         disabled={isSubmitting}
       >
         {isSubmitting ? "Creating account..." : "Create Account"}
@@ -80,7 +80,7 @@ export default function SignUpForm() {
 
       <div className="text-center text-sm text-muted mt-6">
         Already have an account?{' '}
-        <Link href="/signin" className="text-primary font-bold hover:underline">
+        <Link href="/signin" className="font-bold text-primary hover:underline">
           Sign In
         </Link>
       </div>

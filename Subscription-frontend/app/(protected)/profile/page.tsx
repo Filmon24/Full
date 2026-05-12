@@ -39,8 +39,8 @@ export default function ProfilePage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-6 animate-fade-up delay-100">
           {/* Identity Card */}
-          <div className="glass-card p-8 border-none flex flex-col items-center text-center">
-            <div className="w-24 h-24 rounded-3xl gradient-bg glow flex items-center justify-center text-white text-3xl font-black mb-6">
+          <div className="rounded-[2rem] border border-border bg-white p-8 shadow-sm flex flex-col items-center text-center">
+            <div className="w-24 h-24 rounded-3xl bg-primary text-white shadow-lg shadow-primary/20 flex items-center justify-center text-white text-3xl font-black mb-6">
               {getInitials(user.name)}
             </div>
             <h2 className="text-xl font-black mb-1">{user.name}</h2>
@@ -49,11 +49,11 @@ export default function ProfilePage() {
               {user.role}
             </Badge>
 
-            <div className="w-full h-px bg-white/5 my-8" />
+            <div className="w-full h-px bg-slate-50 my-8" />
 
             <Button 
               variant="outline" 
-              className="w-full h-12 rounded-xl text-red-400 border-red-500/20 hover:bg-red-500/5 hover:text-red-400 gap-2 mb-4"
+              className="w-full h-12 rounded-xl text-red-600 border-red-200 hover:bg-red-50 hover:text-red-600 gap-2 mb-4"
               onClick={() => signout()}
             >
               <LogOut size={18} />
@@ -66,7 +66,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Security Summary */}
-          <div className="glass-card p-6 border-none">
+          <div className="rounded-[2rem] border border-border bg-white p-6 shadow-sm">
             <h3 className="text-xs font-bold text-muted uppercase tracking-widest mb-4 flex items-center gap-2">
               <Shield size={14} className="text-primary" />
               Security Status
@@ -74,7 +74,7 @@ export default function ProfilePage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium">2FA</span>
-                <Badge variant="outline" className="text-[10px] uppercase bg-white/5">Disabled</Badge>
+                <Badge variant="outline" className="text-[10px] uppercase bg-slate-50">Disabled</Badge>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium">API Tokens</span>
@@ -85,7 +85,7 @@ export default function ProfilePage() {
         </div>
 
         <div className="lg:col-span-2 space-y-6 animate-fade-up delay-200">
-          <div className="glass-card p-10 border-none space-y-10">
+          <div className="rounded-[2rem] border border-border bg-white p-10 shadow-sm space-y-10">
             {/* Account Info */}
             <div className="space-y-6">
               <div className="flex items-center gap-2 text-primary">
@@ -120,7 +120,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="h-px bg-white/5" />
+            <div className="h-px bg-slate-50" />
 
             {/* Email Preferences Stub */}
             <div className="space-y-6">
@@ -135,14 +135,14 @@ export default function ProfilePage() {
                   { label: "Budget Alerts", desc: "Notify me if monthly spend increases by more than 10%.", active: false },
                   { label: "Weekly Summary", desc: "A digest of all upcoming renewals for the next 7 days.", active: false },
                 ].map((pref, i) => (
-                  <div key={i} className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5 group hover:border-primary/20 transition-colors">
+                  <div key={i} className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-border group hover:border-primary/20 transition-colors">
                     <div className="max-w-[80%]">
                       <p className="text-sm font-bold">{pref.label}</p>
                       <p className="text-xs text-muted">{pref.desc}</p>
                     </div>
                     <div className={cn(
                       "w-10 h-5 rounded-full relative transition-colors",
-                      pref.active ? "bg-primary" : "bg-white/10"
+                      pref.active ? "bg-primary" : "bg-slate-200"
                     )}>
                       <div className={cn(
                         "absolute top-1 w-3 h-3 rounded-full bg-white transition-all",
@@ -155,7 +155,7 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          <Button variant="outline" className="w-full h-14 rounded-2xl border-white/10 hover:bg-white/5 font-bold gap-2">
+          <Button variant="outline" className="w-full h-14 rounded-2xl border-border hover:bg-slate-50 font-bold gap-2">
             <Settings size={18} />
             <span>Update Account Settings</span>
             <ChevronRight size={18} className="ml-auto opacity-50" />

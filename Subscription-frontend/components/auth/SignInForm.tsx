@@ -32,7 +32,7 @@ export default function SignInForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 glass-card p-8 border-none shadow-2xl">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 rounded-[2rem] border border-border bg-white p-8 shadow-xl shadow-slate-200/70">
       <div className="space-y-2">
         <Label htmlFor="email">Email address</Label>
         <Input
@@ -48,7 +48,7 @@ export default function SignInForm() {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <Label htmlFor="password">Password</Label>
-          <Button variant="link" className="px-0 h-auto text-xs text-primary" type="button">Forgot password?</Button>
+          <Button variant="link" className="h-auto px-0 text-xs text-primary" type="button">Forgot password?</Button>
         </div>
         <Input
           id="password"
@@ -60,9 +60,9 @@ export default function SignInForm() {
         {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password.message}</p>}
       </div>
 
-      <Button 
-        type="submit" 
-        className="w-full gradient-bg glow text-white h-12 rounded-xl font-bold transition-all hover:scale-[1.02]" 
+      <Button
+        type="submit"
+        className="h-12 w-full rounded-full bg-primary font-bold text-white shadow-lg shadow-primary/20 transition hover:bg-primary-hover"
         disabled={isSubmitting}
       >
         {isSubmitting ? "Signing in..." : "Sign In"}
@@ -70,7 +70,7 @@ export default function SignInForm() {
 
       <div className="text-center text-sm text-muted mt-6">
         Don't have an account?{' '}
-        <Link href="/signup" className="text-primary font-bold hover:underline">
+        <Link href="/signup" className="font-bold text-primary hover:underline">
           Create an account
         </Link>
       </div>

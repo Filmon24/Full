@@ -59,7 +59,7 @@ export default function SubscriptionsPage() {
           <h1 className="text-3xl font-black tracking-tight mb-2">Subscriptions</h1>
           <p className="text-muted font-medium">Manage all your active and past subscriptions in one place.</p>
         </div>
-        <Button asChild className="gradient-bg glow rounded-xl h-12 px-6 shrink-0">
+        <Button asChild className="bg-primary text-white shadow-lg shadow-primary/20 rounded-full h-12 px-6 shrink-0">
           <Link href="/subscriptions/new" className="flex items-center gap-2">
             <PlusCircle size={18} />
             <span>New Subscription</span>
@@ -73,20 +73,20 @@ export default function SubscriptionsPage() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" size={18} />
           <Input 
             placeholder="Search subscriptions..." 
-            className="pl-10 h-12 glass-card border-none"
+            className="pl-10 h-12 rounded-[1.5rem] border border-border bg-white shadow-sm"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
         <div className="flex gap-4">
           <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val || 'all')}>
-            <SelectTrigger className="w-[180px] h-12 glass-card border-none font-medium">
+            <SelectTrigger className="w-[180px] h-12 rounded-[1.5rem] border border-border bg-white shadow-sm font-medium">
               <div className="flex items-center gap-2">
                 <Filter size={16} className="text-muted" />
                 <SelectValue placeholder="All Status" />
               </div>
             </SelectTrigger>
-            <SelectContent className="glass-card border-white/10">
+            <SelectContent className="rounded-2xl border border-border bg-white shadow-sm">
               <SelectItem value="all">All Status</SelectItem>
               <SelectItem value="active">Active</SelectItem>
               <SelectItem value="inactive">Inactive</SelectItem>
@@ -95,13 +95,13 @@ export default function SubscriptionsPage() {
           </Select>
 
           <Select value={categoryFilter} onValueChange={(val) => setCategoryFilter(val || 'all')}>
-            <SelectTrigger className="w-[180px] h-12 glass-card border-none font-medium">
+            <SelectTrigger className="w-[180px] h-12 rounded-[1.5rem] border border-border bg-white shadow-sm font-medium">
               <div className="flex items-center gap-2">
                 <Filter size={16} className="text-muted" />
                 <SelectValue placeholder="All Categories" />
               </div>
             </SelectTrigger>
-            <SelectContent className="glass-card border-white/10">
+            <SelectContent className="rounded-2xl border border-border bg-white shadow-sm">
               <SelectItem value="all">All Categories</SelectItem>
               <SelectItem value="entertainment">Entertainment</SelectItem>
               <SelectItem value="education">Education</SelectItem>
@@ -115,21 +115,21 @@ export default function SubscriptionsPage() {
 
       {/* Subscriptions Table */}
       {filteredSubscriptions.length > 0 ? (
-        <div className="glass-card border-none overflow-hidden sm:rounded-2xl shadow-xl">
+        <div className="overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-sm">
           <Table>
-            <TableHeader className="bg-white/5">
-              <TableRow className="border-white/5 hover:bg-transparent">
-                <TableHead className="text-muted-foreground font-bold">Service</TableHead>
-                <TableHead className="text-muted-foreground font-bold">Price</TableHead>
-                <TableHead className="text-muted-foreground font-bold">Billing</TableHead>
-                <TableHead className="text-muted-foreground font-bold hidden md:table-cell">Next Renewal</TableHead>
-                <TableHead className="text-muted-foreground font-bold">Status</TableHead>
-                <TableHead className="text-right text-muted-foreground font-bold">Action</TableHead>
+            <TableHeader className="bg-slate-50">
+              <TableRow className="border-border hover:bg-transparent">
+                <TableHead className="text-muted font-bold">Service</TableHead>
+                <TableHead className="text-muted font-bold">Price</TableHead>
+                <TableHead className="text-muted font-bold">Billing</TableHead>
+                <TableHead className="text-muted font-bold hidden md:table-cell">Next Renewal</TableHead>
+                <TableHead className="text-muted font-bold">Status</TableHead>
+                <TableHead className="text-right text-muted font-bold">Action</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredSubscriptions.map((sub) => (
-                <TableRow key={sub.id} className="border-white/5 hover:bg-white/5 transition-colors cursor-pointer group">
+                <TableRow key={sub.id} className="border-border hover:bg-slate-50 transition-colors cursor-pointer group">
                   <TableCell className="font-bold py-5">
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-black text-sm">
@@ -155,7 +155,7 @@ export default function SubscriptionsPage() {
                   <TableCell className="hidden md:table-cell">
                     <div className="flex flex-col">
                       <span className="font-bold text-sm">{formatDate(sub.renewalDate)}</span>
-                      <span className="text-[10px] text-primary/80 font-bold uppercase">
+                      <span className="text-[10px] text-primary font-bold uppercase">
                         Coming up soon
                       </span>
                     </div>

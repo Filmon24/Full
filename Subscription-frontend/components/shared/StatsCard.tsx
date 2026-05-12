@@ -15,41 +15,36 @@ interface StatsCardProps {
   className?: string;
 }
 
-export default function StatsCard({ 
-  label, 
-  value, 
-  icon: Icon, 
-  description, 
+export default function StatsCard({
+  label,
+  value,
+  icon: Icon,
+  description,
   trend,
-  className 
+  className,
 }: StatsCardProps) {
   return (
-    <Card className={cn("glass-card border-none hover-lift overflow-hidden relative group", className)}>
+    <Card className={cn('group border-border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/70', className)}>
       <CardContent className="p-6">
-        <div className="flex justify-between items-start mb-4">
-          <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/5 text-primary group-hover:gradient-bg group-hover:text-white transition-all duration-300">
-            <Icon size={24} />
+        <div className="mb-5 flex items-start justify-between">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/10 transition group-hover:bg-primary group-hover:text-white">
+            <Icon size={22} />
           </div>
           {trend && (
-            <span className={cn(
-              "text-xs font-bold px-2 py-1 rounded-lg",
-              trend.isUp ? "bg-emerald-500/10 text-emerald-400" : "bg-red-500/10 text-red-400"
-            )}>
+            <span
+              className={cn(
+                'rounded-full px-2.5 py-1 text-xs font-bold',
+                trend.isUp ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'
+              )}
+            >
               {trend.isUp ? '+' : '-'}{trend.value}%
             </span>
           )}
         </div>
-        
-        <div>
-          <p className="text-sm font-medium text-muted mb-1">{label}</p>
-          <h3 className="text-2xl font-extrabold tracking-tight">{value}</h3>
-          {description && (
-            <p className="text-xs text-muted mt-2 font-medium">{description}</p>
-          )}
-        </div>
 
-        {/* Decorative elements */}
-        <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-colors" />
+        <p className="text-sm font-semibold text-muted">{label}</p>
+        <h3 className="mt-2 text-3xl font-black tracking-tight text-slate-950">{value}</h3>
+        {description && <p className="mt-3 text-sm leading-6 text-muted">{description}</p>}
       </CardContent>
     </Card>
   );

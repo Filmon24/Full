@@ -15,30 +15,28 @@ interface EmptyStateProps {
   className?: string;
 }
 
-export default function EmptyState({ 
-  icon: Icon = Search, 
-  title, 
-  description, 
-  action, 
-  className 
+export default function EmptyState({
+  icon: Icon = Search,
+  title,
+  description,
+  action,
+  className,
 }: EmptyStateProps) {
   return (
-    <div className={cn(
-      "flex flex-col items-center justify-center text-center p-12 glass-card border-dashed border-2 border-white/10 min-h-[400px]",
-      className
-    )}>
-      <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/5 flex items-center justify-center mb-6 text-muted">
-        <Icon size={32} />
+    <div
+      className={cn(
+        'flex min-h-[360px] flex-col items-center justify-center rounded-[2rem] border border-dashed border-border bg-white/80 p-10 text-center shadow-sm',
+        className
+      )}
+    >
+      <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-3xl bg-primary/10 text-primary ring-1 ring-primary/10">
+        <Icon size={30} />
       </div>
-      <h3 className="text-xl font-bold mb-2">{title}</h3>
-      <p className="text-muted text-sm max-w-sm mb-8 leading-relaxed">
-        {description}
-      </p>
+      <h3 className="text-2xl font-black tracking-tight text-slate-950">{title}</h3>
+      <p className="mt-3 max-w-md text-sm leading-7 text-muted">{description}</p>
       {action && (
-        <Button asChild className="gradient-bg glow rounded-xl h-12 px-8 font-semibold">
-          <Link href={action.href}>
-            {action.label}
-          </Link>
+        <Button asChild className="mt-8 h-11 rounded-full bg-primary px-6 font-bold text-white hover:bg-primary-hover">
+          <Link href={action.href}>{action.label}</Link>
         </Button>
       )}
     </div>
